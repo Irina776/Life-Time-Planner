@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Life Time Planner</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-main">
+        <p class="app-label">Планирование времени</p>
+        <h1>Life Time Planner</h1>
+        <p class="week-range" data-week-range>29 июня - 5 июля 2026</p>
+      </div>
+
+      <nav class="header-actions" aria-label="Навигация по неделям">
+        <button class="button button-secondary" type="button" data-week-prev aria-label="Предыдущая неделя">Назад</button>
+        <button class="button button-secondary" type="button" data-week-current>Текущая неделя</button>
+        <button class="button button-secondary" type="button" data-week-next aria-label="Следующая неделя">Вперед</button>
+        <button class="button button-primary" type="button" data-add-task>Добавить задачу</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="week-summary" data-week-summary hidden aria-labelledby="summary-title">
+        <div>
+          <p class="section-label">Недельная сводка</p>
+          <h2 id="summary-title">План и факт за неделю</h2>
+        </div>
+
+        <div class="summary-grid">
+          <article class="summary-card">
+            <span class="summary-caption">Запланировано</span>
+            <strong data-week-planned>0 ч</strong>
+          </article>
+          <article class="summary-card">
+            <span class="summary-caption">Факт</span>
+            <strong data-week-actual>0 ч</strong>
+          </article>
+          <article class="summary-card">
+            <span class="summary-caption">Задач</span>
+            <strong data-week-tasks>0</strong>
+          </article>
+          <article class="summary-card">
+            <span class="summary-caption">Выполнено</span>
+            <strong data-week-completion>0%</strong>
+          </article>
+        </div>
+
+        <div class="category-stats" aria-label="Распределение времени по категориям">
+          <article class="category-stat-block">
+            <h3>План по категориям</h3>
+            <div class="category-progress-list" data-category-plan></div>
+          </article>
+          <article class="category-stat-block">
+            <h3>Факт по категориям</h3>
+            <div class="category-progress-list" data-category-actual></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="calendar-section" aria-labelledby="calendar-title">
+        <div class="section-header">
+          <div>
+            <p class="section-label">Календарь</p>
+            <h2 id="calendar-title">Неделя</h2>
+          </div>
+          <div class="section-actions">
+            <button class="button button-secondary" type="button" data-week-summary-toggle>Показать сводку недели</button>
+            <button class="button button-secondary" type="button" data-month-stats-open>Статистика месяца</button>
+          </div>
+        </div>
+
+        <div class="week-grid">
+          <article class="day-card is-today">
+            <header class="day-header">
+              <span class="day-name">Понедельник</span>
+              <time datetime="2026-06-29">29 июня</time>
+              <button class="day-add-button" type="button" data-day-add-task>Добавить</button>
+            </header>
+            <div class="category-list" aria-label="Категории на понедельник">
+              <section class="category-block category-work"><h3>Работа</h3><p>Задач нет</p></section>
+              <section class="category-block category-family"><h3>Семья</h3><p>Задач нет</p></section>
+              <section class="category-block category-friends"><h3>Друзья</h3><p>Задач нет</p></section>
+              <section class="category-block category-self"><h3>Я</h3><p>Задач нет</p></section>
+              <section class="category-block category-household"><h3>Быт</h3><p>Задач нет</p></section>
+            </div>
+          </article>
+
+          <article class="day-card">
+            <header class="day-header">
+              <span class="day-name">Вторник</span>
+              <time datetime="2026-06-30">30 июня</time>
+              <button class="day-add-button" type="button" data-day-add-task>Добавить</button>
+            </header>
+            <div class="category-list" aria-label="Категории на вторник">
+              <section class="category-block category-work"><h3>Работа</h3><p>Задач нет</p></section>
+              <section class="category-block category-family"><h3>Семья</h3><p>Задач нет</p></section>
+              <section class="category-block category-friends"><h3>Друзья</h3><p>Задач нет</p></section>
+              <section class="category-block category-self"><h3>Я</h3><p>Задач нет</p></section>
+              <section class="category-block category-household"><h3>Быт</h3><p>Задач нет</p></section>
+            </div>
+          </article>
+
+          <article class="day-card">
+            <header class="day-header">
+              <span class="day-name">Среда</span>
+              <time datetime="2026-07-01">1 июля</time>
+              <button class="day-add-button" type="button" data-day-add-task>Добавить</button>
+            </header>
+            <div class="category-list" aria-label="Категории на среду">
+              <section class="category-block category-work"><h3>Работа</h3><p>Задач нет</p></section>
+              <section class="category-block category-family"><h3>Семья</h3><p>Задач нет</p></section>
+              <section class="category-block category-friends"><h3>Друзья</h3><p>Задач нет</p></section>
+              <section class="category-block category-self"><h3>Я</h3><p>Задач нет</p></section>
+              <section class="category-block category-household"><h3>Быт</h3><p>Задач нет</p></section>
+            </div>
+          </article>
+
+          <article class="day-card">
+            <header class="day-header">
+              <span class="day-name">Четверг</span>
+              <time datetime="2026-07-02">2 июля</time>
+              <button class="day-add-button" type="button" data-day-add-task>Добавить</button>
+            </header>
+            <div class="category-list" aria-label="Категории на четверг">
+              <section class="category-block category-work"><h3>Работа</h3><p>Задач нет</p></section>
+              <section class="category-block category-family"><h3>Семья</h3><p>Задач нет</p></section>
+              <section class="category-block category-friends"><h3>Друзья</h3><p>Задач нет</p></section>
+              <section class="category-block category-self"><h3>Я</h3><p>Задач нет</p></section>
+              <section class="category-block category-household"><h3>Быт</h3><p>Задач нет</p></section>
+            </div>
+          </article>
+
+          <article class="day-card">
+            <header class="day-header">
+              <span class="day-name">Пятница</span>
+              <time datetime="2026-07-03">3 июля</time>
+              <button class="day-add-button" type="button" data-day-add-task>Добавить</button>
+            </header>
+            <div class="category-list" aria-label="Категории на пятницу">
+              <section class="category-block category-work"><h3>Работа</h3><p>Задач нет</p></section>
+              <section class="category-block category-family"><h3>Семья</h3><p>Задач нет</p></section>
+              <section class="category-block category-friends"><h3>Друзья</h3><p>Задач нет</p></section>
+              <section class="category-block category-self"><h3>Я</h3><p>Задач нет</p></section>
+              <section class="category-block category-household"><h3>Быт</h3><p>Задач нет</p></section>
+            </div>
+          </article>
+
+          <article class="day-card">
+            <header class="day-header">
+              <span class="day-name">Суббота</span>
+              <time datetime="2026-07-04">4 июля</time>
+              <button class="day-add-button" type="button" data-day-add-task>Добавить</button>
+            </header>
+            <div class="category-list" aria-label="Категории на субботу">
+              <section class="category-block category-work"><h3>Работа</h3><p>Задач нет</p></section>
+              <section class="category-block category-family"><h3>Семья</h3><p>Задач нет</p></section>
+              <section class="category-block category-friends"><h3>Друзья</h3><p>Задач нет</p></section>
+              <section class="category-block category-self"><h3>Я</h3><p>Задач нет</p></section>
+              <section class="category-block category-household"><h3>Быт</h3><p>Задач нет</p></section>
+            </div>
+          </article>
+
+          <article class="day-card">
+            <header class="day-header">
+              <span class="day-name">Воскресенье</span>
+              <time datetime="2026-07-05">5 июля</time>
+              <button class="day-add-button" type="button" data-day-add-task>Добавить</button>
+            </header>
+            <div class="category-list" aria-label="Категории на воскресенье">
+              <section class="category-block category-work"><h3>Работа</h3><p>Задач нет</p></section>
+              <section class="category-block category-family"><h3>Семья</h3><p>Задач нет</p></section>
+              <section class="category-block category-friends"><h3>Друзья</h3><p>Задач нет</p></section>
+              <section class="category-block category-self"><h3>Я</h3><p>Задач нет</p></section>
+              <section class="category-block category-household"><h3>Быт</h3><p>Задач нет</p></section>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" data-task-modal hidden>
+    <div class="modal-backdrop" data-modal-cancel></div>
+    <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="task-modal-title">
+      <header class="modal-header">
+        <div>
+          <p class="section-label">Новая задача</p>
+          <h2 id="task-modal-title">Добавить задачу</h2>
+        </div>
+        <button class="modal-close" type="button" data-modal-cancel aria-label="Закрыть окно">×</button>
+      </header>
+
+      <form class="task-form" data-task-form novalidate>
+        <div class="form-error" data-form-error hidden></div>
+
+        <label class="form-field">
+          <span>Название</span>
+          <input type="text" name="title" maxlength="200" autocomplete="off" required>
+        </label>
+
+        <label class="form-field">
+          <span>Категория</span>
+          <select name="category" required>
+            <option value="">Выберите категорию</option>
+            <option value="work">Работа</option>
+            <option value="family">Семья</option>
+            <option value="friends">Друзья</option>
+            <option value="self">Я</option>
+            <option value="household">Быт</option>
+          </select>
+        </label>
+
+        <label class="form-field">
+          <span>Дата</span>
+          <input type="date" name="date" required>
+        </label>
+
+        <div class="time-fields">
+          <label class="form-field">
+            <span>Начало задачи</span>
+            <select name="plannedStartHour" required>
+              <option value="0">00:00</option>
+              <option value="1">01:00</option>
+              <option value="2">02:00</option>
+              <option value="3">03:00</option>
+              <option value="4">04:00</option>
+              <option value="5">05:00</option>
+              <option value="6">06:00</option>
+              <option value="7">07:00</option>
+              <option value="8">08:00</option>
+              <option value="9" selected>09:00</option>
+              <option value="10">10:00</option>
+              <option value="11">11:00</option>
+              <option value="12">12:00</option>
+              <option value="13">13:00</option>
+              <option value="14">14:00</option>
+              <option value="15">15:00</option>
+              <option value="16">16:00</option>
+              <option value="17">17:00</option>
+              <option value="18">18:00</option>
+              <option value="19">19:00</option>
+              <option value="20">20:00</option>
+              <option value="21">21:00</option>
+              <option value="22">22:00</option>
+              <option value="23">23:00</option>
+              <option value="24">24:00</option>
+            </select>
+          </label>
+
+          <label class="form-field">
+            <span>Планируемые часы</span>
+            <input type="number" name="plannedHours" min="0" max="16" step="1" inputmode="numeric" value="0">
+          </label>
+        </div>
+
+        <div class="modal-actions">
+          <button class="button button-secondary" type="button" data-modal-cancel>Отмена</button>
+          <button class="button button-primary" type="submit">Сохранить</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal" data-complete-modal hidden>
+    <div class="modal-backdrop" data-complete-cancel></div>
+    <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="complete-modal-title">
+      <header class="modal-header">
+        <div>
+          <p class="section-label">Завершение</p>
+          <h2 id="complete-modal-title">Завершить задачу</h2>
+        </div>
+        <button class="modal-close" type="button" data-complete-cancel aria-label="Закрыть окно">×</button>
+      </header>
+
+      <form class="task-form" data-complete-form novalidate>
+        <div class="form-error" data-complete-error hidden></div>
+        <p class="complete-task-title" data-complete-task-title></p>
+        <p class="complete-task-plan" data-complete-task-plan></p>
+
+        <div class="time-fields">
+          <label class="form-field">
+            <span>Фактические часы</span>
+            <input type="number" name="actualHours" min="0" max="24" step="1" inputmode="numeric" value="0">
+          </label>
+
+          <label class="form-field">
+            <span>Фактические минуты</span>
+            <input type="number" name="actualMinutes" min="0" max="59" step="1" inputmode="numeric" value="0">
+          </label>
+        </div>
+
+        <div class="modal-actions">
+          <button class="button button-secondary" type="button" data-complete-cancel>Отмена</button>
+          <button class="button button-primary" type="submit">Завершить</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal" data-move-modal hidden>
+    <div class="modal-backdrop" data-move-cancel></div>
+    <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="move-modal-title">
+      <header class="modal-header">
+        <div>
+          <p class="section-label">Перенос</p>
+          <h2 id="move-modal-title">Переместить задачу</h2>
+        </div>
+        <button class="modal-close" type="button" data-move-cancel aria-label="Закрыть окно">×</button>
+      </header>
+
+      <form class="task-form" data-move-form novalidate>
+        <div class="form-error" data-move-error hidden></div>
+        <p class="complete-task-title" data-move-task-title></p>
+
+        <label class="form-field">
+          <span>Новая дата</span>
+          <input type="date" name="moveDate" required>
+        </label>
+
+        <div class="modal-actions">
+          <button class="button button-secondary" type="button" data-move-cancel>Отмена</button>
+          <button class="button button-primary" type="submit">Переместить</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal" data-month-modal hidden>
+    <div class="modal-backdrop" data-month-close></div>
+    <section class="modal-panel month-panel" role="dialog" aria-modal="true" aria-labelledby="month-modal-title">
+      <header class="modal-header">
+        <div>
+          <p class="section-label">Месячная статистика</p>
+          <h2 id="month-modal-title">Статистика за месяц</h2>
+        </div>
+        <button class="modal-close" type="button" data-month-close aria-label="Закрыть окно">×</button>
+      </header>
+
+      <div class="month-toolbar" aria-label="Переключение месяцев">
+        <button class="button button-secondary" type="button" data-month-prev>Предыдущий месяц</button>
+        <strong data-month-label></strong>
+        <button class="button button-secondary" type="button" data-month-next>Следующий месяц</button>
+      </div>
+
+      <div class="summary-grid month-summary">
+        <article class="summary-card">
+          <span class="summary-caption">План</span>
+          <strong data-month-planned>0 ч</strong>
+        </article>
+        <article class="summary-card">
+          <span class="summary-caption">Факт</span>
+          <strong data-month-actual>0 ч</strong>
+        </article>
+        <article class="summary-card">
+          <span class="summary-caption">Задач</span>
+          <strong data-month-tasks>0 / 0</strong>
+        </article>
+        <article class="summary-card">
+          <span class="summary-caption">Выполнено</span>
+          <strong data-month-completion>0,0%</strong>
+        </article>
+      </div>
+
+      <div class="month-comparison">
+        <h3>Сравнение с предыдущим месяцем</h3>
+        <p data-month-comparison></p>
+      </div>
+
+      <div class="category-stats">
+        <article class="category-stat-block">
+          <h3>План по категориям</h3>
+          <div class="category-progress-list" data-month-category-plan></div>
+        </article>
+        <article class="category-stat-block">
+          <h3>Факт по категориям</h3>
+          <div class="category-progress-list" data-month-category-actual></div>
+        </article>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
